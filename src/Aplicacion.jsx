@@ -1,17 +1,19 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 
-import Login from './componentes/Login.jsx';
+import { BrowserRouter } from 'react-router-dom';
+import MainPage from './componentes/MainPage.jsx';
 
 import { createRoot } from 'react-dom/client';
 import './styles/styles.css';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 class Aplicacion extends React.Component{
     render(){
         return (
-            <div>
-                <Login />
-            </div>
+            <BrowserRouter>
+                <MainPage />
+            </BrowserRouter>
         );
     }
 }
