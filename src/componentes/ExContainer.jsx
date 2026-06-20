@@ -82,7 +82,7 @@ class ExContainer extends React.Component {
   eliminarEjercicio = (id) => {
     const ejercicio = this.state.ejercicios.find(e => e.id === id);
     Swal.fire({
-      title: "⚠️ ¿Estás completamente seguro?",
+      title: "¿Estás completamente seguro?",
       text: `Se eliminará permanentemente el ejercicio: "${ejercicio.titulo}".`,
       background: 'rgba(10, 17, 40, 0.95)',
       color: '#fff',

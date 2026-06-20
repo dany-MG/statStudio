@@ -87,7 +87,7 @@ class DashContent extends React.Component {
                   </span>
                 </div>
                 <div className="rounded-3 my-3 p-2" style={{ height: '170px', backgroundColor: 'rgba(5, 10, 23, 0.4)', border: '1px solid rgba(255,255,255,0.05)' }}>
-                  <ExChart categoria={ejercicio.categoria} />
+                  <ExChart categoria={ejercicio.categoria} parametros={ejercicio.parametros} />
                 </div>
 
                 <div className="d-flex flex-wrap justify-content-between gap-2 mt-3 pt-2" style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>

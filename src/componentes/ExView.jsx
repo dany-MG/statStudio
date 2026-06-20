@@ -1,5 +1,6 @@
 import React from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import ExChart from './ExChart.jsx';
 
 class ExView extends React.Component {
   render() {
@@ -24,7 +25,7 @@ class ExView extends React.Component {
           
           <div className="d-flex justify-content-between align-items-center mb-4 pb-3" style={{ borderBottom: '1px solid rgba(72, 229, 229, 0.3)' }}>
             <h2 className="fw-bold m-0" style={{ color: '#48e5e5' }}>
-              <span className="fs-3 me-2">👁️</span> Detalles del Ejercicio
+              Detalles del Ejercicio
             </h2>
             <span className="badge rounded-pill px-3 py-2 fs-6" style={{ backgroundColor: 'rgba(72, 229, 229, 0.15)', color: '#48e5e5' }}>
               {ejercicio.categoria}
@@ -38,6 +39,10 @@ class ExView extends React.Component {
                 {ejercicio.enunciado}
               </p>
             </div>
+          </div>
+
+          <div className="rounded-4 mb-4 p-3" style={{ height: '250px', backgroundColor: 'rgba(5, 10, 23, 0.6)', border: '1px dashed rgba(72, 229, 229, 0.3)' }}>
+            <ExChart categoria={ejercicio.categoria} parametros={ejercicio.parametros} />
           </div>
 
           <div className="row g-4 mt-2">
@@ -57,7 +62,7 @@ class ExView extends React.Component {
                     return (
                       <li key={idx} className="mb-2 fs-5" style={{ color: isCorrect ? '#48e5e5' : '#a0aec0', fontWeight: isCorrect ? 'bold' : 'normal' }}>
                         {['A', 'B', 'C', 'D'][idx]}) {opc} 
-                        {isCorrect && <span className="ms-2">✔️ (Correcta)</span>}
+                        {isCorrect && <span className="ms-2">(Correcta)</span>}
                       </li>
                     );
                   })}
