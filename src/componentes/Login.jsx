@@ -4,14 +4,13 @@ import logo from '../public/statStudio_logo.webp';
 import background from '../public/statStudio_background.webp';
 import Swal from 'sweetalert2';
 
-// Configuramos nuestra propia versión de SweetAlert con estética cyberpunk
 const StatSwal = Swal.mixin({
   background: 'rgba(10, 17, 40, 0.95)', 
   color: '#48e5e5', 
   backdrop: 'rgba(0, 0, 0, 0.6)',
-  showConfirmButton: false, // Sin botón de confirmación
-  timer: 2000,              // Desaparece en 2 segundos
-  timerProgressBar: true,   // Barra de progreso en la parte inferior
+  showConfirmButton: false, 
+  timer: 2000,              
+  timerProgressBar: true,   
   customClass: {
     popup: 'rounded-5',
     title: 'fw-bold',
@@ -31,19 +30,16 @@ class Login extends React.Component {
     this.usernameRef = React.createRef();
   }
 
-  // Captura lo que el usuario escribe en tiempo real
   handleChange = (e) => {
     this.setState({ [e.target.name]: e.target.value });
   }
 
-  // Detiene la recarga de la página y dispara la validación
   handleSubmit = (e) => {
     e.preventDefault(); 
     const { usernameInput, passwordInput } = this.state;
     this.validateUser(usernameInput, passwordInput); 
   }
 
-  // Envía los datos al Backend
   validateUser = (username, pass) => {
     fetch('Login?username=' + username + '&password=' + pass)
     .then(response => response.json())
@@ -55,24 +51,25 @@ class Login extends React.Component {
           icon: "success",
           iconColor: '#48e5e5'
         }).then(() => {
-          // Redirige al Dashboard cuando el timer termine
           this.setState({ condition: true, user: 'administrador' });
         });
       } else {
-        StatSwal.fire({
-          title: "¡Acceso Denegado!",
-          text: "Usuario o contraseña incorrectos.",
-          icon: "error",
-          iconColor: '#e8225c'
-        });
-        
-        // Limpiamos los campos y hacemos focus en el input
+        // 1. Limpiamos los campos en el estado inmediatamente
         this.setState({ 
           condition: false, 
           user: '',
           usernameInput: '', 
           passwordInput: ''
-        }, () => {
+        });
+
+        // 2. Disparamos la alerta de error
+        StatSwal.fire({
+          title: "¡Acceso Denegado!",
+          text: "Usuario o contraseña incorrectos.",
+          icon: "error",
+          iconColor: '#e8225c'
+        }).then(() => {
+          // 3. Hacemos focus JUSTO cuando la alerta termina de cerrarse
           if (this.usernameRef.current){
             this.usernameRef.current.focus();
           }
@@ -81,11 +78,19 @@ class Login extends React.Component {
     })
     .catch(error => {
       console.error("Error en la petición:", error);
+      
+      this.setState({ usernameInput: '', passwordInput: '' });
+
       StatSwal.fire({
         title: "¡Error de Conexión!",
         text: "No se pudo comunicar con el servidor Tomcat.",
         icon: "warning",
         iconColor: '#e8c922'
+      }).then(() => {
+        // También aplicamos el focus si el servidor está apagado y da error
+        if (this.usernameRef.current){
+          this.usernameRef.current.focus();
+        }
       });
     });
   }
@@ -93,7 +98,6 @@ class Login extends React.Component {
   render() {
     const { condition, user, usernameInput, passwordInput } = this.state;
     
-    // Si el login fue exitoso, redirige al dashboard
     if(condition && user === 'administrador'){
       return <Navigate to="/dashboard" />
     }
@@ -120,7 +124,7 @@ class Login extends React.Component {
             className="img-fluid mx-auto d-block" 
             style={{ maxWidth: '200px' }} 
           />
-          <h2 className="text-center mb-5 fw-bold stat-title">
+          <h2 className="text-center mb-5 fw-bold stat-title" style={{ color: '#fff' }}>
             statStudio
           </h2>
           
@@ -130,6 +134,7 @@ class Login extends React.Component {
                 USUARIO
               </label>
               <div className="col-sm-8">
+                {/* Aquí está el ref inyectado */}
                 <input 
                   type="text" 
                   name="usernameInput" 
